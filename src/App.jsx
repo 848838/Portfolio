@@ -1253,7 +1253,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ---------------- contact ---------------- */}
+    
       <section id="contact" className="contact">
         <div className="sec-label mono">(03) Contact</div>
         <Reveal as="h2" className="contact-title">

@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef, useMemo } from "react";
+import Lenis from "lenis";
 import { X, ExternalLink, ArrowDown, ArrowUpRight, Lock } from "lucide-react";
 import resumeFile from './assets/Shubham_Jha_Resume_Nov-15-26.pdf';
 
@@ -511,7 +512,7 @@ function GalleryCard({ project, index, onOpen }) {
     <div
       ref={ref}
       className={`frame ${visible ? "frame-in" : ""}`}
-      style={{ transitionDelay: `${(index % 6) * 60}ms` }}
+      style={{ transitionDelay: `${(index % 3) * 90}ms` }}
       onClick={() => onOpen(project)}
       role="button"
       tabIndex={0}
@@ -554,7 +555,7 @@ function Lightbox({ project, onClose }) {
 
   return (
     <div className="lightbox-backdrop" onClick={onClose}>
-      <div className="lightbox" onClick={(e) => e.stopPropagation()}>
+      <div className="lightbox" data-lenis-prevent onClick={(e) => e.stopPropagation()}>
         <button className="lightbox-close" onClick={onClose} aria-label="Close">
           <X size={18} />
         </button>
@@ -580,12 +581,32 @@ function Lightbox({ project, onClose }) {
     </div>
   );
 }
+function Reveal({ children, delay = 0, className = "", as: Tag = "div" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <Tag ref={ref} className={`reveal ${className}`} style={{ "--d": `${delay}ms` }}>
+      {children}
+    </Tag>
+  );
+}
 
 /* ---------------------------- Page ---------------------------- */
 
 export default function Portfolio() {
   const [active, setActive] = useState("home");
   const [filter, setFilter] = useState("dev");
+  const lenisRef = useRef(null);
+const barRef = useRef(null);
   const [selected, setSelected] = useState(null);
 const filtered = useMemo(() => {
   return allProjects.filter((p) => p.group === filter);
@@ -596,7 +617,9 @@ const filtered = useMemo(() => {
       @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 *{ margin:0; padding:0; box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
+html.lenis, html.lenis body{ height:auto; }
+.lenis.lenis-smooth{ scroll-behavior:auto !important; }
+.lenis.lenis-stopped{ overflow:hidden; }
 body{ background:#0A0A0D; }
 
       .port-root{
@@ -608,6 +631,7 @@ body{ background:#0A0A0D; }
         --ink-faint:rgba(245,245,242,0.34);
         --line:rgba(245,245,242,0.10);
         --glass:rgba(255,255,255,0.045);
+        --ease:cubic-bezier(0.16,1,0.3,1);
         font-family:'Inter', sans-serif;
         background:#0A0A0D;
         color:var(--ink);
@@ -618,21 +642,11 @@ body{ background:#0A0A0D; }
       .port-root .voice{ font-family:'Fraunces', serif; }
       .port-root .mono{ font-family:'IBM Plex Mono', monospace; }
 
-      /* ambient blobs — GPU-promoted, own layer, so they don't repaint the page on scroll */
-      .blob{
-        position:fixed;
-        border-radius:50%;
-        filter:blur(90px);
-        pointer-events:none;
-        z-index:0;
-        will-change:transform;
-        transform:translateZ(0);
-        contain:strict;
-        backface-visibility:hidden;
-      }
-      .blob-1{ width:520px; height:520px; background:radial-gradient(circle, rgba(255,107,107,0.28), transparent 70%); top:-160px; left:-120px; animation: drift1 26s ease-in-out infinite; }
-      .blob-2{ width:460px; height:460px; background:radial-gradient(circle, rgba(140,124,240,0.24), transparent 70%); top:200px; right:-160px; animation: drift2 30s ease-in-out infinite; }
-      .blob-3{ width:380px; height:380px; background:radial-gradient(circle, rgba(255,184,112,0.20), transparent 70%); bottom:-140px; left:30%; animation: drift1 22s ease-in-out infinite reverse; }
+
+.blob{ position:fixed; border-radius:50%; pointer-events:none; z-index:0; will-change:transform; }
+.blob-1{ width:620px; height:620px; background:radial-gradient(circle, rgba(255,107,107,0.22), transparent 65%); top:-200px; left:-160px; animation:drift1 26s ease-in-out infinite; }
+.blob-2{ width:560px; height:560px; background:radial-gradient(circle, rgba(140,124,240,0.20), transparent 65%); top:200px; right:-200px; animation:drift2 30s ease-in-out infinite; }
+.blob-3{ width:480px; height:480px; background:radial-gradient(circle, rgba(255,184,112,0.16), transparent 65%); bottom:-180px; left:30%; animation:drift1 22s ease-in-out infinite reverse; }
 
       @keyframes drift1{ 0%,100%{ transform:translate3d(0,0,0); } 50%{ transform:translate3d(40px,50px,0); } }
       @keyframes drift2{ 0%,100%{ transform:translate3d(0,0,0); } 50%{ transform:translate3d(-50px,-30px,0); } }
@@ -691,11 +705,12 @@ body{ background:#0A0A0D; }
       .filter-pill.on{ background:var(--ink); color:#0A0A0D; border-color:var(--ink); font-weight:600; }
 
       .frame-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:1.6rem; }
-      .frame{ opacity:0; transform:translateY(28px); transition:opacity 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1); cursor:pointer; will-change:transform, opacity; }
-      .frame-in{ opacity:1; transform:translateY(0); }
+      .frame{ opacity:0; transform:translateY(48px) scale(0.97); transition:opacity .9s var(--ease), transform .9s var(--ease); cursor:pointer; }
 
-      .canvas-wrap{ position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:rgba(255,255,255,0.02); transition:border-color 0.35s ease, transform 0.35s ease; contain:layout paint; }
-      .frame:hover .canvas-wrap{ border-color:rgba(245,245,242,0.3); transform:translateY(-4px); }
+.frame-in{ opacity:1; transform:none; }
+
+.canvas-wrap{ position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:rgba(255,255,255,0.02); transition:border-color .5s var(--ease), transform .5s var(--ease); contain:layout paint; }
+.frame:hover .canvas-wrap{ border-color:rgba(245,245,242,0.3); transform:translateY(-4px); }
       .canvas-veil{ position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55) 100%); opacity:0; transition:opacity 0.35s ease; }
       .frame:hover .canvas-veil{ opacity:1; }
       .canvas-hint{ position:absolute; left:16px; bottom:14px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink); opacity:0; transform:translateY(6px); transition:0.35s ease; }
@@ -769,6 +784,32 @@ body{ background:#0A0A0D; }
         color:#1A0E0C;
         border-color:transparent;
       }
+        /* ---- hero entrance ---- */
+.mask{ display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:0.08em; }
+.mask > span{ display:inline-block; transform:translateY(110%); animation:maskUp 1.1s var(--ease) forwards; animation-delay:var(--d,0s); }
+@keyframes maskUp{ to{ transform:translateY(0); } }
+.rise{ opacity:0; transform:translateY(24px); animation:riseIn 1s var(--ease) forwards; animation-delay:var(--d,0s); }
+@keyframes riseIn{ to{ opacity:1; transform:none; } }
+
+/* ---- generic scroll reveal ---- */
+.reveal{ opacity:0; transform:translateY(36px); transition:opacity 1s var(--ease), transform 1s var(--ease); transition-delay:var(--d,0s); }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ---- scroll progress bar ---- */
+.progress{ position:fixed; top:0; left:0; right:0; height:2px; z-index:300; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--coral),var(--amber),var(--violet)); }
+
+/* ---- nav underline + chip polish ---- */
+.nav-link{ position:relative; }
+.nav-link::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:var(--coral); transform:scaleX(0); transition:transform .5s var(--ease); }
+.nav-link.active::after, .nav-link:hover::after{ transform:scaleX(1); }
+
+/* ---- lightbox: softer, longer ---- */
+.lightbox{ animation:pop .6s var(--ease); }
+
+@media (prefers-reduced-motion: reduce){
+  .mask > span, .rise{ animation:none; transform:none; opacity:1; }
+  .reveal, .frame{ opacity:1; transform:none; transition:none; }
+}
       .badge-status-completed{
         background:rgba(122,224,166,0.9);
         color:#0F1A14;
@@ -800,10 +841,51 @@ body{ background:#0A0A0D; }
       style.remove();
     };
   }, []);
+useEffect(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: !reduce,
+  });
+  lenisRef.current = lenis;
 
+  lenis.on("scroll", ({ progress }) => {
+    if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`;
+  });
+
+  let rafId;
+  const raf = (t) => { lenis.raf(t); rafId = requestAnimationFrame(raf); };
+  rafId = requestAnimationFrame(raf);
+
+  // route #anchor links through Lenis so nav and CTA clicks glide
+  const onClick = (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const el = document.querySelector(a.getAttribute("href"));
+    if (!el) return;
+    e.preventDefault();
+    lenis.scrollTo(el, { offset: a.getAttribute("href") === "#home" ? 0 : -40, duration: 1.4 });
+  };
+  document.addEventListener("click", onClick);
+
+  return () => {
+    document.removeEventListener("click", onClick);
+    cancelAnimationFrame(rafId);
+    lenis.destroy();
+  };
+}, []);
+
+// freeze page scroll while the lightbox is open
+useEffect(() => {
+  const l = lenisRef.current;
+  if (!l) return;
+  selected ? l.stop() : l.start();
+}, [selected]);
   return (
     <div className="port-root">
-      <div className="grain" />
+<div className="progress" ref={barRef} />
+<div className="grain" />
       <div className="blob blob-1" />
       <div className="blob blob-2" />
       <div className="blob blob-3" />
@@ -811,29 +893,24 @@ body{ background:#0A0A0D; }
       <NavBar active={active} />
 
       <section id="home" className="hero">
-        <div className="hero-inner">
-          <span className="eyebrow mono">Portfolio · 2026</span>
-          <h1 className="hero-name voice">
-            {portfolioData.name.split(" ")[0]} <em>{portfolioData.name.split(" ")[1]}</em>
-          </h1>
-          <p className="hero-tagline">{portfolioData.tagline}</p>
-          <p className="hero-about">{portfolioData.about}</p>
-          <div className="hero-ctas">
-            <a href="#gallery" className="btn-primary">
-              Enter the gallery <ArrowDown size={15} />
-            </a>
-            <a href="#about" className="btn-ghost">
-              About me
-            </a>
-               <a href={resumeFile} className="btn-ghost-Download-Resume">
-            Resume
-            </a>
-          </div>
-          <div className="scroll-cue mono">
-            <span>Scroll</span>
-            <ArrowDown size={16} />
-          </div>
-        </div>
+      <div className="hero-inner">
+  <span className="eyebrow mono rise" style={{ "--d": "0.1s" }}>Portfolio · 2026</span>
+  <h1 className="hero-name voice">
+    <span className="mask"><span style={{ "--d": "0.25s" }}>{portfolioData.name.split(" ")[0]}</span></span>{" "}
+    <span className="mask"><span style={{ "--d": "0.38s" }}><em>{portfolioData.name.split(" ")[1]}</em></span></span>
+  </h1>
+  <p className="hero-tagline rise" style={{ "--d": "0.6s" }}>{portfolioData.tagline}</p>
+  <p className="hero-about rise" style={{ "--d": "0.72s" }}>{portfolioData.about}</p>
+  <div className="hero-ctas rise" style={{ "--d": "0.85s" }}>
+    <a href="#gallery" className="btn-primary">Enter the gallery <ArrowDown size={15} /></a>
+    <a href="#about" className="btn-ghost">About me</a>
+    <a href={resumeFile} className="btn-ghost-Download-Resume">Resume</a>
+  </div>
+  <div className="scroll-cue mono rise" style={{ "--d": "1.1s" }}>
+    <span>Scroll</span>
+    <ArrowDown size={16} />
+  </div>
+</div>
       </section>
 
       <section id="gallery" className="gallery-section">

@@ -782,7 +782,7 @@ function Detail({ items, index, onClose, onNav }) {
           {p.desc && <p className="dt-desc">{p.desc}</p>}
           {p.link ? (
             <a href={p.link} target="_blank" rel="noreferrer" className="btn btn-accent">
-              <span>Visit project</span> <ArrowUpRight size={16} />
+              <span>Visit project</span><span className="ic"><ArrowUpRight size={16} /></span>
             </a>
           ) : (
             <span className="dt-private mono"><Lock size={13} /> Private / internal work</span>
@@ -806,20 +806,24 @@ const CSS = `
 html.lenis, html.lenis body{ height:auto; }
 .lenis.lenis-smooth{ scroll-behavior:auto !important; }
 .lenis.lenis-stopped{ overflow:hidden; }
-body{ background:#ECE8DF; -webkit-font-smoothing:antialiased; }
+body{ background:#ECE8DF; -webkit-font-smoothing:antialiased; display:block !important; place-items:normal !important; min-width:0 !important; margin:0 !important; }
+/* neutralise Vite starter styles (index.css / App.css) */
+#root{ width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; border:none !important; text-align:left !important; display:block !important; min-height:0 !important; justify-self:stretch !important; flex:none !important; }
 ::selection{ background:#FF4A1C; color:#0E0E0E; }
 a{ color:inherit; text-decoration:none; }
 button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
 img{ user-select:none; -webkit-user-drag:none; }
 body.has-cursor, body.has-cursor *{ cursor:none !important; }
-
+.sj, .sj *{ text-align:left; }
+.sj .dt-navbtn.right{ text-align:right; }
 .sj{
   --paper:#ECE8DF; --ink:#0E0E0E; --accent:#FF4A1C;
   --line:rgba(14,14,14,.16); --mute:rgba(14,14,14,.6);
   --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.76,0,.24,1);
   font-family:'Bricolage Grotesque', system-ui, sans-serif;
-  background:var(--paper); color:var(--ink); overflow-x:clip;
+  background:var(--paper); color:var(--ink); overflow-x:clip; text-align:left;
 }
+.sj h1, .sj h2, .sj h3, .sj h4{ color:inherit; margin:0; font-family:inherit; text-align:inherit; }
 .sj .mono{ font-family:'DM Mono', ui-monospace, monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase; }
 .sj .serif{ font-family:'Instrument Serif', serif; font-style:italic; font-weight:400; }
 
@@ -863,13 +867,12 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 .mag{ display:inline-block; transition:transform .6s var(--ease); }
 
 /* ---------- buttons ---------- */
-.btn{ position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:.6rem; padding:1rem 1.7rem; border-radius:999px; border:1.5px solid var(--ink); font-size:15px; font-weight:500; isolation:isolate; transition:color .5s var(--ease); }
-.btn::before{ content:""; position:absolute; inset:0; background:var(--ink); transform:translateY(101%); border-radius:50% 50% 0 0 / 100% 100% 0 0; transition:transform .6s var(--ease), border-radius .6s var(--ease); z-index:-1; }
-.btn:hover{ color:var(--paper); }
-.btn:hover::before{ transform:translateY(0); border-radius:0; }
-.btn-solid{ background:var(--ink); color:var(--paper); }
-.btn-solid::before{ background:var(--accent); }
-.btn-solid:hover{ color:var(--ink); border-color:var(--accent); }
+.btn{ position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:.9rem; padding:.45rem .45rem .45rem 1.4rem; border-radius:999px; border:1.5px solid var(--ink); font-size:14px; font-weight:500; letter-spacing:-.01em; isolation:isolate; transition:color .5s var(--ease); }
+.btn .ic{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:var(--paper); transition:transform .6s var(--ease), background .4s, color .4s; }
+.btn:hover .ic{ background:var(--paper); color:var(--ink); transform:rotate(45deg); }
+.btn-solid .ic{ background:var(--accent); color:var(--ink); }
+.btn-solid:hover .ic{ background:var(--ink); color:var(--accent); }
+.btn-accent .ic{ background:var(--ink); color:var(--accent); }
 .btn-accent{ background:var(--accent); border-color:var(--accent); color:var(--ink); width:fit-content; }
 .btn-accent::before{ background:var(--ink); }
 .btn-accent:hover{ color:var(--paper); }
@@ -878,15 +881,15 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 .hero{ position:relative; min-height:100svh; padding:6.5rem 2rem 2rem; display:flex; flex-direction:column; justify-content:space-between; }
 .hero-meta{ display:flex; justify-content:space-between; gap:1rem; color:var(--mute); }
 .title-wrap{ position:relative; margin:2rem 0 1rem; will-change:transform; }
-.hero-title{ font-size:clamp(3.6rem,18.6vw,20rem); line-height:.8; letter-spacing:-.055em; font-weight:700; text-transform:uppercase; }
-.hline{ display:block; overflow:hidden; padding:.08em 0 .1em; margin-bottom:-.06em; }
+.hero-title{ display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.2em; font-size:clamp(2.8rem,9.5vw,8.5rem); line-height:.92; letter-spacing:-.05em; font-weight:700; text-transform:uppercase; color:var(--ink); margin:2.4rem 0 2.2rem; will-change:transform; }
+.hline{ display:block; overflow:hidden; padding:.08em 0 .16em; margin-bottom:-.1em; }
 .hl{ display:inline-block; transform:translateY(112%) rotate(4deg); transform-origin:0 100%; transition:transform 1.2s var(--ease); transition-delay:calc(var(--i) * 55ms + .1s); }
 .sj.ready .hl{ transform:none; }
-.hline.jha{ font-family:'Instrument Serif', serif; font-style:italic; font-weight:400; text-transform:none; letter-spacing:-.03em; color:var(--accent); font-size:1.12em; line-height:.75; padding-bottom:.16em; }
-.hero-side{ position:absolute; right:0; bottom:.6rem; max-width:420px; display:flex; flex-direction:column; gap:1.5rem; }
-.hero-tag{ font-size:clamp(1.2rem,1.9vw,1.6rem); line-height:1.25; letter-spacing:-.02em; font-weight:500; }
-.hero-tag .serif{ color:var(--accent); font-size:1.15em; }
-.hero-ctas{ display:flex; gap:.8rem; flex-wrap:wrap; }
+.hline.jha{ font-family:'Instrument Serif', serif; font-style:italic; font-weight:400; text-transform:none; letter-spacing:-.02em; color:var(--accent); font-size:1.05em; }
+.hero-bottom{ display:flex; justify-content:space-between; align-items:flex-end; gap:2rem 3rem; flex-wrap:wrap; }
+.hero-tag{ font-size:clamp(1.1rem,1.5vw,1.35rem); line-height:1.35; letter-spacing:-.02em; font-weight:500; max-width:30ch; }
+.hero-tag .serif{ color:var(--accent); font-size:1.12em; }
+.hero-ctas{ display:flex; gap:.7rem; flex-wrap:wrap; }
 .hero-foot{ display:flex; justify-content:space-between; align-items:center; padding-top:1.5rem; border-top:1px solid var(--line); color:var(--mute); margin-top:1.5rem; }
 .chips{ display:flex; gap:.5rem; flex-wrap:wrap; }
 .chip{ border:1px solid var(--line); padding:7px 14px; border-radius:999px; color:var(--ink); }
@@ -962,7 +965,7 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 
 /* ---------- detail sheet ---------- */
 .dt{ position:fixed; inset:0; z-index:500; }
-.dt-panel{ position:absolute; inset:0; background:var(--paper); color:var(--ink); display:grid; grid-template-columns:1.25fr 1fr; overflow:hidden; animation:sheetIn .85s var(--ease2) both; }
+.dt-panel{ text-align:left; position:absolute; inset:0; background:var(--paper); color:var(--ink); display:grid; grid-template-columns:1.25fr 1fr; overflow:hidden; animation:sheetIn .85s var(--ease2) both; }
 .dt.out .dt-panel{ animation:sheetOut .5s var(--ease2) both; }
 @keyframes sheetIn{ from{ clip-path:inset(100% 0 0 0); } to{ clip-path:inset(0); } }
 @keyframes sheetOut{ from{ clip-path:inset(0); } to{ clip-path:inset(0 0 100% 0); } }
@@ -970,7 +973,7 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 .dt-close{ pointer-events:auto; display:inline-flex; align-items:center; gap:.5rem; padding:9px 16px; border:1px solid #fff; border-radius:999px; }
 .dt-media{ background:#111; padding:5.5rem 2.5rem 2.5rem; animation:fadeUp .9s var(--ease) .25s both; min-height:0; }
 .dt-media > *{ width:100%; height:100%; }
-.dt-info{ padding:6rem 3rem 2.5rem; display:flex; flex-direction:column; gap:.7rem; overflow:auto; animation:fadeUp .9s var(--ease) .35s both; }
+.dt-info{ text-align:left; align-items:flex-start; padding:6rem 3rem 2.5rem; display:flex; flex-direction:column; gap:.7rem; overflow:auto; animation:fadeUp .9s var(--ease) .35s both; }
 @keyframes fadeUp{ from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:none; } }
 .dt-eyebrow{ color:var(--accent); }
 .dt-title{ font-size:clamp(2.4rem,4.6vw,4.6rem); line-height:.92; letter-spacing:-.045em; font-weight:700; margin:.3rem 0; }
@@ -1028,7 +1031,7 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
   .about-grid{ grid-template-columns:1fr; gap:3rem; }
   .skills3{ grid-template-columns:1fr; }
   .spin{ display:none; }
-  .hero-side{ position:static; margin-top:2rem; max-width:none; }
+
 }
 @media (max-width:700px){
   .nav{ padding:1.1rem 1.2rem; } .nav-links{ gap:1.2rem; }
@@ -1153,23 +1156,22 @@ export default function Portfolio() {
         <svg className="spin rise" style={{ "--d": "1.2s" }} viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="spinpath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
           <text><textPath href="#spinpath" textLength="286" lengthAdjust="spacing">Design ✦ Develop ✦ Solve ✦ Design ✦ Develop ✦ Solve ✦</textPath></text>
-          <circle cx="60" cy="60" r="5" fill="#FF4A1C" />
+          <circle cx="60" cy="60" r="5" fill="#000000" />
         </svg>
 
         <div>
-          <div className="title-wrap" ref={heroTitleRef}>
-            <h1 className="hero-title" aria-label={portfolioData.name}>
-              <Line text={first} />
-              <Line text={last} base={first.length} className="jha" />
-            </h1>
-            <div className="hero-side rise" style={{ "--d": "1s" }}>
-              <p className="hero-tag">
-                Building digital products through <span className="serif">design</span>, <span className="serif">development</span> and strategy.
-              </p>
-              <div className="hero-ctas">
-                <Magnetic><a href="#work" className="btn btn-solid"><span>See the work</span> <ArrowDown size={16} /></a></Magnetic>
-                <Magnetic><a href={resumeFile} className="btn" target="_blank" rel="noreferrer"><span>Resume</span> <ArrowUpRight size={16} /></a></Magnetic>
-              </div>
+             <h1 className="hero-title" ref={heroTitleRef} aria-label={portfolioData.name}>
+            <Line text={first} />
+            <Line text={last} base={first.length} className="jha" />
+          </h1>
+
+          <div className="hero-bottom rise" style={{ "--d": "1s" }}>
+            <p className="hero-tag">
+              Building digital products through <span className="serif">design</span>, <span className="serif">development</span> and strategy.
+            </p>
+            <div className="hero-ctas">
+              <Magnetic><a href="#work" className="btn btn-solid"><span>See the work</span><span className="ic"><ArrowDown size={16} /></span></a></Magnetic>
+              <Magnetic><a href={resumeFile} className="btn" target="_blank" rel="noreferrer"><span>Resume</span><span className="ic"><ArrowUpRight size={16} /></span></a></Magnetic>
             </div>
           </div>
 

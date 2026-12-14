@@ -878,10 +878,12 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 .btn-accent:hover{ color:var(--paper); }
 
 /* ---------- hero ---------- */
-.hero{ position:relative; min-height:100svh; padding:6.5rem 2rem 2rem; display:flex; flex-direction:column; justify-content:space-between; }
+.hero{ position:relative; min-height:82svh; padding:5.5rem 2rem 1.5rem; display:flex; flex-direction:column; }
+.hero-center{ flex:1; display:flex; align-items:center; justify-content:center; padding:2.5rem 0; }
+.hero-lower{ display:flex; flex-direction:column; }
 .hero-meta{ display:flex; justify-content:space-between; gap:1rem; color:var(--mute); }
 .title-wrap{ position:relative; margin:2rem 0 1rem; will-change:transform; }
-.hero-title{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; column-gap:.2em; font-size:clamp(2.8rem,9.5vw,8.5rem); line-height:.92; letter-spacing:-.05em; font-weight:700; text-transform:uppercase; color:var(--ink); margin:2.4rem 0 2.2rem; will-change:transform; }
+.hero-title{ display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; column-gap:.2em; font-size:clamp(2.2rem,6.2vw,5.5rem); line-height:.95; letter-spacing:-.045em; font-weight:700; text-transform:uppercase; color:var(--ink); margin:0; text-align:center; will-change:transform; }
 .hline{ display:block; overflow:hidden; padding:.08em 0 .16em; margin-bottom:-.1em; }
 .hl{ display:inline-block; transform:translateY(112%) rotate(4deg); transform-origin:0 100%; transition:transform 1.2s var(--ease); transition-delay:calc(var(--i) * 55ms + .1s); }
 .sj.ready .hl{ transform:none; }
@@ -890,21 +892,19 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 .hero-tag{ font-size:clamp(1.1rem,1.5vw,1.35rem); line-height:1.35; letter-spacing:-.02em; font-weight:500; max-width:30ch; }
 .hero-tag .serif{ color:var(--accent); font-size:1.12em; }
 .hero-ctas{ display:flex; gap:.7rem; flex-wrap:wrap; }
-.hero-foot{ display:flex; justify-content:space-between; align-items:center; padding-top:1.5rem; border-top:1px solid var(--line); color:var(--mute); margin-top:1.5rem; }
+.hero-foot{ display:flex; justify-content:space-between; align-items:center; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--mute); margin-top:1.5rem; }
 .chips{ display:flex; gap:.5rem; flex-wrap:wrap; }
 .chip{ border:1px solid var(--line); padding:7px 14px; border-radius:999px; color:var(--ink); }
 .scrolldown{ display:flex; align-items:center; gap:.6rem; }
 .scrolldown svg{ animation:bob 2s var(--ease) infinite; }
 @keyframes bob{ 0%,100%{ transform:translateY(-2px); } 50%{ transform:translateY(5px); } }
-.spin{ position:absolute; right:2rem; top:8.5rem; width:clamp(90px,11vw,150px); animation:rot 18s linear infinite; }
-.spin text{ font-family:'DM Mono', monospace; font-size:10.5px; letter-spacing:.08em; fill:var(--ink); text-transform:uppercase; }
-@keyframes rot{ to{ transform:rotate(360deg); } }
+
 
 .rise{ opacity:0; transform:translateY(26px); transition:opacity 1s var(--ease), transform 1s var(--ease); transition-delay:var(--d,0s); }
 .sj.ready .rise{ opacity:1; transform:none; }
 
 /* ---------- marquee ---------- */
-.marquees{ padding:3rem 0; border-block:1px solid var(--line); display:flex; flex-direction:column; gap:.4rem; overflow:hidden; }
+.marquees{ padding:2rem 0; border-block:1px solid var(--line); display:flex; flex-direction:column; gap:.2rem; overflow:hidden; }
 .marquee{ overflow:hidden; will-change:transform; }
 .mq-track{ display:flex; width:max-content; animation:mq 38s linear infinite; }
 .marquee.rev .mq-track{ animation-direction:reverse; animation-duration:46s; }
@@ -912,7 +912,7 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 .mq-set{ display:flex; }
 .mq-item{ display:flex; align-items:center; font-size:clamp(3rem,8.5vw,8rem); font-weight:700; letter-spacing:-.045em; text-transform:uppercase; line-height:1.05; white-space:nowrap; }
 .mq-item i{ font-style:normal; color:var(--accent); font-size:.45em; margin:0 .55em; }
-.mq-outline{ color:transparent; -webkit-text-stroke:1.5px var(--ink); }
+.mq-outline{ color:transparent; -webkit-text-stroke:1px var(--ink); letter-spacing:-.01em; }
 @keyframes mq{ to{ transform:translateX(-50%); } }
 
 .reveal{ opacity:0; transform:translateY(40px); transition:opacity 1s var(--ease) var(--d), transform 1s var(--ease) var(--d); }
@@ -1030,11 +1030,13 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
   .wr-med{ display:none; }
   .about-grid{ grid-template-columns:1fr; gap:3rem; }
   .skills3{ grid-template-columns:1fr; }
-  .spin{ display:none; }
+
 
 }
 @media (max-width:700px){
   .nav{ padding:1.1rem 1.2rem; } .nav-links{ gap:1.2rem; }
+  .hero{ min-height:auto; padding-top:5rem; }
+.hero-title{ font-size:clamp(2rem,11vw,3.2rem); }
   .hero, .work, .about, .contact{ padding-left:1.2rem; padding-right:1.2rem; }
   .hero-foot{ flex-direction:column; align-items:flex-start; gap:1.2rem; }
   .wg{ grid-template-columns:1fr; } .wg > :nth-child(n){ margin-top:0; }
@@ -1043,6 +1045,7 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
   .dt-panel{ grid-template-columns:1fr; grid-template-rows:42% 1fr; }
   .dt-media{ padding:4.5rem 1rem 1rem; } .dt-info{ padding:1.6rem 1.2rem 2rem; }
   .dt-bar{ padding:1.1rem 1.2rem; }
+  
   .stats{ grid-template-columns:1fr 1fr 1fr; }
 }
 @media (hover:none){
@@ -1053,7 +1056,7 @@ body.has-cursor .cur-dot, body.has-cursor .cur-ring{ display:block; }
 }
 @media (prefers-reduced-motion: reduce){
   .hl, .rise, .reveal, .wrow{ transition:none !important; transform:none !important; opacity:1 !important; }
-  .mq-track, .spin{ animation:none; }
+  .mq-track{ animation:none; }
 }
 `;
 
@@ -1147,43 +1150,39 @@ export default function Portfolio() {
       </nav>
 
       {/* ---------------- hero ---------------- */}
-      <section id="home" className="hero">
-        <div className="hero-meta mono rise" style={{ "--d": ".2s" }}>
-          <span>(Portfolio — 2026)</span>
-          <span>{portfolioData.location} · <Clock /> IST</span>
-        </div>
+<section id="home" className="hero">
+  <div className="hero-meta mono rise" style={{ "--d": ".2s" }}>
+    <span>(Portfolio — 2026)</span>
+    <span>{portfolioData.location} · <Clock /> IST</span>
+  </div>
 
-        <svg className="spin rise" style={{ "--d": "1.2s" }} viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="spinpath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
-          <text><textPath href="#spinpath" textLength="286" lengthAdjust="spacing">Design ✦ Develop ✦ Solve ✦ Design ✦ Develop ✦ Solve ✦</textPath></text>
-          <circle cx="60" cy="60" r="5" fill="#000000" />
-        </svg>
+  <div className="hero-center">
+    <h1 className="hero-title" ref={heroTitleRef} aria-label={portfolioData.name}>
+      <Line text={first} />
+      <Line text={last} base={first.length} className="jha" />
+    </h1>
+  </div>
 
-        <div>
-             <h1 className="hero-title" ref={heroTitleRef} aria-label={portfolioData.name}>
-            <Line text={first} />
-            <Line text={last} base={first.length} className="jha" />
-          </h1>
+  <div className="hero-lower">
+    <div className="hero-bottom rise" style={{ "--d": "1s" }}>
+      <p className="hero-tag">
+        Building digital products through <span className="serif">design</span>, <span className="serif">development</span> and strategy.
+      </p>
+      <div className="hero-ctas">
+        <Magnetic><a href="#work" className="btn btn-solid"><span>See the work</span><span className="ic"><ArrowDown size={16} /></span></a></Magnetic>
+        <Magnetic><a href={resumeFile} className="btn" target="_blank" rel="noreferrer"><span>Resume</span><span className="ic"><ArrowUpRight size={16} /></span></a></Magnetic>
+      </div>
+    </div>
 
-          <div className="hero-bottom rise" style={{ "--d": "1s" }}>
-            <p className="hero-tag">
-              Building digital products through <span className="serif">design</span>, <span className="serif">development</span> and strategy.
-            </p>
-            <div className="hero-ctas">
-              <Magnetic><a href="#work" className="btn btn-solid"><span>See the work</span><span className="ic"><ArrowDown size={16} /></span></a></Magnetic>
-              <Magnetic><a href={resumeFile} className="btn" target="_blank" rel="noreferrer"><span>Resume</span><span className="ic"><ArrowUpRight size={16} /></span></a></Magnetic>
-            </div>
-          </div>
-
-          <div className="hero-foot mono rise" style={{ "--d": "1.15s" }}>
-            <div className="chips">
-              <span className="chip">Graphic Designer</span>
-              <span className="chip">Full-Stack Developer</span>
-            </div>
-            <span className="scrolldown">Scroll <ArrowDown size={14} /></span>
-          </div>
-        </div>
-      </section>
+    <div className="hero-foot mono rise" style={{ "--d": "1.15s" }}>
+      <div className="chips">
+        <span className="chip">Graphic Designer</span>
+        <span className="chip">Full-Stack Developer</span>
+      </div>
+      <span className="scrolldown">Scroll <ArrowDown size={14} /></span>
+    </div>
+  </div>
+</section>
 
       <div className="marquees">
         <Marquee items={MARQUEE_A} />
